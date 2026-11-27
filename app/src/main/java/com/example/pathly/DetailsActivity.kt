@@ -1,5 +1,9 @@
 package com.example.pathly
 
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.content.pm.PackageManager
+import android.os.Build
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
@@ -11,6 +15,10 @@ import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.ActivityCompat
+import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.ContextCompat
 import androidx.credentials.CredentialManager
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.bottomnavigation.BottomNavigationView
@@ -18,8 +26,19 @@ import com.google.android.material.card.MaterialCardView
 import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.launch
 import java.util.Locale
+import com.bumptech.glide.Glide
 
 class DetailsActivity : AppCompatActivity() {
+
+    companion object {
+
+        //Datos de la notificacion
+        private const val CANAL_ID = "canal_general"
+        private const val NOTIFICACION_ID = 1
+        private const val NOTIFICACION_ELIMINAR = 2
+        private const val CODIGO_PERMISO  = 100
+
+    }
 
     private lateinit var tvDetalleUbicacion: TextView
     private lateinit var tvDetalleTemperatura: TextView
@@ -36,7 +55,7 @@ class DetailsActivity : AppCompatActivity() {
 
     private lateinit var auth : FirebaseAuth
 
-    private lateinit var credentialManager: CredentialManager
+    private lateinit var credentialManager : CredentialManager
 
 
     private var idClima = -1L
@@ -85,6 +104,8 @@ class DetailsActivity : AppCompatActivity() {
 
         // BASE DE DATOS
         dbHelper = DatabaseHelper(this)
+
+        crearCanalNoti()
 
         recibirClima()
         mostrarClima()
@@ -183,6 +204,7 @@ class DetailsActivity : AppCompatActivity() {
 
             btnFavorito.setImageResource(
                 R.drawable.favorito
+
             )
 
             btnFavorito.contentDescription =
@@ -197,6 +219,106 @@ class DetailsActivity : AppCompatActivity() {
             btnFavorito.contentDescription =
                 "Agregar a favoritos"
         }
+    }
+
+    //1. METODO PARA CREAR EL CANAL DE NOTIFICACION Y VER LOS PERMISOS
+    private fun crearCanalNoti(){
+
+        //Verificar la version de android del dispositivo
+        if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.O){
+
+            //Crear el canal de difusion
+            val canal = NotificationChannel(
+                CANAL_ID,
+                "Notificaciones generales",
+                NotificationManager.IMPORTANCE_DEFAULT
+            )
+
+            canal.description = "Canal de notificaciones de MusicApp"
+
+            val adminNotificacion = getSystemService(NotificationManager::class.java)
+
+            adminNotificacion.createNotificationChannel(canal)
+
+        }
+    }
+
+    //2. METODO PARA CONSTRUIR LA NOTIFICACION
+    private fun mostrarNoti(){
+
+        //Validar la version del dispositivo y que el usuario nos haya dado permiso
+        if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(
+                this,
+                android.Manifest.permission.POST_NOTIFICATIONS
+            ) != PackageManager.PERMISSION_GRANTED
+        ){
+            //Pedir permiso al ususario nuevamente
+            ActivityCompat.requestPermissions(
+                this,
+                arrayOf(android.Manifest.permission.POST_NOTIFICATIONS),
+                CODIGO_PERMISO
+            )
+
+            Toast.makeText(
+                this,
+                "Autoriza el permiso y vuelve a intentar",
+                Toast.LENGTH_SHORT
+            ).show()
+
+            return
+        }
+
+        //Configurar la notificaicon
+        val notificacion = NotificationCompat.Builder(this, CANAL_ID)
+            .setSmallIcon(R.drawable.favorito)
+            .setContentTitle("Ubicación agregada a favoritos")
+            .setContentText("El clima de $ubicacion se guardó correctamente")
+            .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+            .setAutoCancel(true)
+            .build()
+
+        //Mandar la notificacion
+        NotificationManagerCompat
+            .from(this)
+            .notify(NOTIFICACION_ID, notificacion)
+    }
+
+    private fun mostrarNotiEliminar(){
+
+        if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(
+                this,
+                android.Manifest.permission.POST_NOTIFICATIONS
+            ) != PackageManager.PERMISSION_GRANTED
+        ){
+
+            ActivityCompat.requestPermissions(
+                this,
+                arrayOf(android.Manifest.permission.POST_NOTIFICATIONS),
+                CODIGO_PERMISO
+            )
+
+            Toast.makeText(
+                this,
+                "Autoriza el permiso y vuelve a intentar",
+                Toast.LENGTH_SHORT
+            ).show()
+
+            return
+        }
+
+        val notificacion = NotificationCompat.Builder(this, CANAL_ID)
+            .setSmallIcon(R.drawable.no_favorito)
+            .setContentTitle("Ubicación eliminada de favoritos")
+            .setContentText("El clima de $ubicacion se eliminó correctamente")
+            .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+            .setAutoCancel(true)
+            .build()
+
+        NotificationManagerCompat
+            .from(this)
+            .notify(NOTIFICACION_ELIMINAR, notificacion)
     }
 
     // GUARDAR O ELIMINAR FAVORITO
@@ -230,6 +352,8 @@ class DetailsActivity : AppCompatActivity() {
                     "Clima de $ubicacion eliminado de favoritos",
                     Toast.LENGTH_SHORT
                 ).show()
+
+                mostrarNotiEliminar()
             }
 
         } else {
@@ -249,12 +373,14 @@ class DetailsActivity : AppCompatActivity() {
                 climaFavorito = true
                 actualizarCorazon()
                 mostrarClimasFavoritos()
-
+z
                 Toast.makeText(
                     this,
                     "Clima de $ubicacion agregado a favoritos",
                     Toast.LENGTH_SHORT
                 ).show()
+
+                mostrarNoti()
             }
         }
     }

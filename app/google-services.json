@@ -1,41 +1,41 @@
 {
   "project_info": {
-    "project_number": "495427289844",
-    "project_id": "pathly-c5c7c",
-    "storage_bucket": "pathly-c5c7c.firebasestorage.app"
+    "project_number": "729207384824",
+    "project_id": "pathly-12a0c",
+    "storage_bucket": "pathly-12a0c.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:495427289844:android:6f4d7c1e9fa06d25fa54a1",
+        "mobilesdk_app_id": "1:729207384824:android:96934d06147fc6c144290d",
         "android_client_info": {
           "package_name": "com.example.pathly"
         }
       },
       "oauth_client": [
         {
-          "client_id": "495427289844-vp4q2fmdrk03c659h8tia46gaq21p0tl.apps.googleusercontent.com",
+          "client_id": "729207384824-1vl6bqcj1nb4ido1a45mge4keinmb3ua.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.example.pathly",
-            "certificate_hash": "2dd8b7797a039aaac34c846797328c6834ac6f08"
+            "certificate_hash": "92f6b14dff29c9ef0768040c6ca7b2a411ec26a7"
           }
         },
         {
-          "client_id": "495427289844-abgt51lrjqlf0bn5fjfanmcoocqjl407.apps.googleusercontent.com",
+          "client_id": "729207384824-pbvdtm22ip3a9etpeaqbsj7b1ihq225d.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyB9u1ZHxVziS5aU3oC2Ne9ZMS10VAUzfsc"
+          "current_key": "AIzaSyAn8o0cWMPOhK3InsgMaV2Pgyug-H9MlqE"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "495427289844-abgt51lrjqlf0bn5fjfanmcoocqjl407.apps.googleusercontent.com",
+              "client_id": "729207384824-pbvdtm22ip3a9etpeaqbsj7b1ihq225d.apps.googleusercontent.com",
               "client_type": 3
             }
           ]
