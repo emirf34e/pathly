@@ -234,7 +234,7 @@ class DetailsActivity : AppCompatActivity() {
                 NotificationManager.IMPORTANCE_DEFAULT
             )
 
-            canal.description = "Canal de notificaciones de MusicApp"
+            canal.description = "Canal de notificaciones de Pathly"
 
             val adminNotificacion = getSystemService(NotificationManager::class.java)
 
@@ -373,7 +373,7 @@ class DetailsActivity : AppCompatActivity() {
                 climaFavorito = true
                 actualizarCorazon()
                 mostrarClimasFavoritos()
-z
+
                 Toast.makeText(
                     this,
                     "Clima de $ubicacion agregado a favoritos",

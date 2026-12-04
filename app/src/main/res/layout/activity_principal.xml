@@ -24,6 +24,7 @@
 
         <!-- PANEL SUPERIOR -->
         <com.google.android.material.card.MaterialCardView
+            android:id="@+id/panelSuperior"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="15dp"
@@ -52,6 +53,7 @@
 
                 <!-- TITULO -->
                 <TextView
+                    android:id="@+id/tvTituloPronostico"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="PRONÓSTICO DEL CLIMA"
@@ -126,6 +128,7 @@
 
         <!-- TARJETA INFERIOR DEL CLIMA -->
         <com.google.android.material.card.MaterialCardView
+            android:id="@+id/panelInferior"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="15dp"

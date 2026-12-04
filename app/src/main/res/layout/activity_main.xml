@@ -14,7 +14,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
-
         android:src="@drawable/fondo_login"
         android:scaleType="centerCrop"/>
 
@@ -46,7 +45,7 @@
                 android:textStyle="bold"
                 android:textColor="#914037"
                 android:layout_marginBottom="30dp"
-                android:layout_marginTop="15dp" />
+                android:layout_marginTop="15dp"/>
 
             <EditText
                 android:id="@+id/etCorreo"
@@ -86,8 +85,7 @@
                 android:textColor="#914037"
                 android:textSize="16sp"
                 android:textStyle="bold"
-                android:layout_marginTop="30dp"
-                />
+                android:layout_marginTop="30dp"/>
 
             <TextView
                 android:id="@+id/tvCrearCuenta"
@@ -98,8 +96,9 @@
                 android:textStyle="bold"
                 android:textColor="#91377E"
                 android:layout_marginTop="60dp"
-                android:layout_marginBottom="30dp"
-                />
+                android:layout_marginBottom="30dp"/>
+
+            <!-- BOTON DE GOOGLE -->
 
             <ImageButton
                 android:id="@+id/btnGoogle"
@@ -110,7 +109,18 @@
                 android:background="@drawable/bg_boton_circular"
                 android:src="@drawable/google_logo"/>
 
+            <!-- BOTON DE TWITTER -->
 
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnTwitter"
+                android:layout_width="match_parent"
+                android:layout_height="45dp"
+                android:layout_marginTop="15dp"
+                android:background="@drawable/bg_button"
+                android:text="Iniciar sesión con Twitter"
+                android:textColor="#914037"
+                android:textSize="14sp"
+                android:textStyle="bold"/>
 
         </LinearLayout>
 

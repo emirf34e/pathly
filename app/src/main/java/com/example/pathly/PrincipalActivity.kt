@@ -1,9 +1,16 @@
-
 package com.example.pathly
 
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
+import android.graphics.Color
+import android.hardware.Sensor
+import android.hardware.SensorEvent
+import android.hardware.SensorEventListener
+import android.hardware.SensorManager
+import android.content.res.ColorStateList
+import android.view.View
+import com.google.android.material.card.MaterialCardView
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.Button
@@ -22,7 +29,7 @@ import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 
-class PrincipalActivity : AppCompatActivity() {
+class PrincipalActivity : AppCompatActivity(), SensorEventListener {
 
     // COORDENADAS DE CUERNAVACA
     private val latitud = 18.9242
@@ -48,6 +55,16 @@ class PrincipalActivity : AppCompatActivity() {
 
     // GUARDAR TEMPORALMENTE LOS DATOS DEL API
     private var ultimoClima: ClimaActual? = null
+
+    // SENSOR DE LUZ
+    private lateinit var sensorManager: SensorManager
+    private var sensorLuz: Sensor? = null
+
+    // COMPONENTES DEL MODO OSCURO
+    private lateinit var panelSuperior: MaterialCardView
+    private lateinit var panelInferior: MaterialCardView
+    private lateinit var tvUbicacion: TextView
+    private lateinit var tvTituloPronostico: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -85,6 +102,27 @@ class PrincipalActivity : AppCompatActivity() {
             findViewById(R.id.btnPronosticoSemanal)
 
         btnVerDetalles = findViewById(R.id.btnVerDetalles)
+
+        // COMPONENTES DEL MODO OSCURO
+        panelSuperior = findViewById(R.id.panelSuperior)
+        panelInferior = findViewById(R.id.panelInferior)
+        tvUbicacion = findViewById(R.id.tvUbicacion)
+        tvTituloPronostico = findViewById(R.id.tvTituloPronostico)
+
+        // SENSOR DE LUZ
+        sensorManager =
+            getSystemService(SENSOR_SERVICE) as SensorManager
+
+        sensorLuz =
+            sensorManager.getDefaultSensor(Sensor.TYPE_LIGHT)
+
+        if (sensorLuz == null) {
+            Toast.makeText(
+                this,
+                "No hay sensor de luz",
+                Toast.LENGTH_SHORT
+            ).show()
+        }
 
         // CARGAR MAPA
         cargarMapa()
@@ -447,5 +485,155 @@ class PrincipalActivity : AppCompatActivity() {
 
         // ABRIR LA PANTALLA DE DETALLES
         startActivity(intent)
+    }
+
+    // DETECTAR CAMBIOS DE ILUMINACION
+    override fun onSensorChanged(event: SensorEvent?) {
+
+        if (event?.sensor?.type == Sensor.TYPE_LIGHT) {
+
+            val luz = event.values[0]
+
+            if (luz < 50) {
+                modoOscuro()
+            } else if (luz > 500) {
+                modoClaro()
+            }
+        }
+    }
+
+    override fun onAccuracyChanged(
+        sensor: Sensor?,
+        accuracy: Int
+    ) {
+
+    }
+
+    // ACTIVAR SENSOR
+    override fun onResume() {
+        super.onResume()
+
+        sensorLuz?.let {
+            sensorManager.registerListener(
+                this,
+                it,
+                SensorManager.SENSOR_DELAY_NORMAL
+            )
+        }
+    }
+
+    // DESACTIVAR SENSOR
+    override fun onPause() {
+        super.onPause()
+        sensorManager.unregisterListener(this)
+    }
+
+    // ACTIVAR MODO OSCURO
+    private fun modoOscuro() {
+
+        findViewById<View>(R.id.main)
+            .setBackgroundColor(Color.BLACK)
+
+        panelSuperior.setCardBackgroundColor(
+            Color.parseColor("#26332A")
+        )
+
+        panelInferior.setCardBackgroundColor(
+            Color.parseColor("#332C35")
+        )
+
+        // COLOR DE LOS TEXTOS
+        tvUbicacion.setTextColor(Color.WHITE)
+        tvTituloPronostico.setTextColor(Color.WHITE)
+        tvTituloClima.setTextColor(Color.WHITE)
+        tvTemperatura.setTextColor(Color.WHITE)
+        tvDetalleClima.setTextColor(Color.WHITE)
+        tvDatosExtra.setTextColor(Color.WHITE)
+
+        // TEXTO DE LOS BOTONES
+        btnClimaActual.setTextColor(Color.WHITE)
+        btnPronosticoHoras.setTextColor(Color.WHITE)
+        btnPronosticoSemanal.setTextColor(Color.WHITE)
+        btnVerDetalles.setTextColor(Color.WHITE)
+
+        // FONDO DE LOS BOTONES
+        val colorBoton = ColorStateList.valueOf(
+            Color.parseColor("#514451")
+        )
+
+        btnClimaActual.backgroundTintList = colorBoton
+        btnPronosticoHoras.backgroundTintList = colorBoton
+        btnPronosticoSemanal.backgroundTintList = colorBoton
+        btnVerDetalles.backgroundTintList = colorBoton
+
+        // REDUCIR BRILLO DEL MAPA
+        webMapa.alpha = 0.35f
+    }
+
+    // ACTIVAR MODO CLARO
+    private fun modoClaro() {
+
+        findViewById<View>(R.id.main)
+            .setBackgroundColor(
+                Color.parseColor("#E1EDC0")
+            )
+
+        panelSuperior.setCardBackgroundColor(
+            Color.parseColor("#EDE1EDC0")
+        )
+
+        panelInferior.setCardBackgroundColor(
+            Color.parseColor("#F0AD98A9")
+        )
+
+        // RESTAURAR COLOR DE LOS TEXTOS
+        tvUbicacion.setTextColor(
+            Color.parseColor("#914037")
+        )
+
+        tvTituloPronostico.setTextColor(
+            Color.parseColor("#37915D")
+        )
+
+        tvTituloClima.setTextColor(
+            Color.parseColor("#914037")
+        )
+
+        tvTemperatura.setTextColor(
+            Color.parseColor("#914037")
+        )
+
+        tvDetalleClima.setTextColor(
+            Color.parseColor("#443025")
+        )
+
+        tvDatosExtra.setTextColor(
+            Color.parseColor("#443025")
+        )
+
+        // RESTAURAR COLOR DE LOS BOTONES
+        btnClimaActual.setTextColor(
+            Color.parseColor("#914037")
+        )
+
+        btnPronosticoHoras.setTextColor(
+            Color.parseColor("#914037")
+        )
+
+        btnPronosticoSemanal.setTextColor(
+            Color.parseColor("#914037")
+        )
+
+        btnVerDetalles.setTextColor(
+            Color.parseColor("#914037")
+        )
+
+        btnClimaActual.backgroundTintList = null
+        btnPronosticoHoras.backgroundTintList = null
+        btnPronosticoSemanal.backgroundTintList = null
+        btnVerDetalles.backgroundTintList = null
+
+        // RESTAURAR BRILLO DEL MAPA
+        webMapa.alpha = 1.0f
     }
 }
