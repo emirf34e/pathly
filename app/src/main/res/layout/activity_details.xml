@@ -31,18 +31,7 @@
             android:textStyle="bold"
             android:layout_marginEnd="8dp"/>
 
-        <!-- NAVEGACION -->
-        <com.google.android.material.bottomnavigation.BottomNavigationView
-            android:id="@+id/bottomNavigation"
-            android:layout_width="0dp"
-            android:layout_height="52dp"
-            android:layout_weight="1"
-            android:background="#AD98A9"
-            app:itemIconSize="20dp"
-            app:itemIconTint="#914037"
-            app:itemTextColor="#914037"
-            app:labelVisibilityMode="labeled"
-            app:menu="@menu/menu" />
+
 
     </LinearLayout>
 
@@ -71,23 +60,23 @@
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
+                    android:layout_height="match_parent"
                     android:gravity="center_vertical"
+                    android:orientation="horizontal"
                     android:padding="18dp">
 
                     <ImageView
                         android:layout_width="75dp"
                         android:layout_height="75dp"
-                        android:src="@android:drawable/ic_menu_myplaces"
                         android:contentDescription="Foto de perfil"
-                        app:tint="#914037"/>
+                        android:src="@android:drawable/ic_menu_myplaces"
+                        app:tint="#914037" />
 
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
                         android:layout_marginStart="15dp"
+                        android:layout_weight="1"
                         android:orientation="vertical">
 
                         <TextView
@@ -96,29 +85,32 @@
                             android:text="Mi perfil"
                             android:textColor="#914037"
                             android:textSize="23sp"
-                            android:textStyle="bold"/>
+                            android:textStyle="bold" />
 
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            android:layout_marginTop="5dp"
                             android:text="Nombre completo: Pendiente"
                             android:textColor="#443025"
-                            android:textSize="13sp"
-                            android:layout_marginTop="5dp"/>
+                            android:textSize="13sp" />
 
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:text="Edad: --"
                             android:textColor="#443025"
-                            android:textSize="13sp"/>
+                            android:textSize="13sp" />
 
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:text="Género: --"
                             android:textColor="#443025"
-                            android:textSize="13sp"/>
+                            android:textSize="13sp" />
+
+
+
 
                     </LinearLayout>
 
@@ -265,6 +257,19 @@
                             android:textColor="#FFFFFF"
                             android:textSize="13sp"
                             android:layout_marginTop="15dp"/>
+
+                        <!-- NAVEGACION -->
+                        <com.google.android.material.bottomnavigation.BottomNavigationView
+                            android:id="@+id/bottomNavigation"
+                            android:layout_width="169dp"
+                            android:layout_height="128dp"
+                            android:layout_weight="1"
+                            android:background="#37915D"
+                            app:itemIconSize="20dp"
+                            app:itemIconTint="#914037"
+                            app:itemTextColor="#914037"
+                            app:labelVisibilityMode="labeled"
+                            app:menu="@menu/menu" />
 
                     </LinearLayout>
 
